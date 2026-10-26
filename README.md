@@ -1,10 +1,10 @@
 # Joshua M. Molid | Personal CV Website
 
-A responsive, animated personal CV website for Joshua M. Molid, a full-stack developer and third-year BSIT student at Davao del Norte State College.
+A responsive, animated personal CV website for Joshua M. Molid, a full-stack developer and Fourth-year BSIT student at Davao del Norte State College.
 
 **Student name:** Joshua M. Molid
-**Live site (Vercel):** https://joshuamolid-portfolio.vercel.app/
-**GitHub:** https://github.com/Yesua4
+**Live site (Vercel):** https://personal-cv-kohl.vercel.app/
+**GitHub:** https://github.com/Yesua4/personal-cv
 
 ## Technologies
 HTML5, CSS3, vanilla JavaScript, Google Fonts. Deployed on Vercel.
