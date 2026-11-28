@@ -31,7 +31,7 @@ export const heroCode = `const joshua = {
 export const navLinks = [
   { href: "#about", label: "About" },
   { href: "#education", label: "Education" },
-  { href: "#skills", label: "Tech Stack" },
+  { href: "#skills", label: "Skills" },
   { href: "#projects", label: "Projects" },
   { href: "#experience", label: "Experience" },
   { href: "#achievements", label: "Achievements" },
@@ -41,8 +41,7 @@ export const navLinks = [
 /** Icon names, mapped to Lucide icons in src/components/Icon.tsx. */
 export type IconKey =
   | "graduation" | "school" | "book"
-  | "rocket" | "users" | "heart"
-  | "frontend" | "backend" | "database" | "ai" | "tools";
+  | "rocket" | "users" | "heart";
 
 type TimelineItem = { icon: IconKey; title: string; meta: string; text?: string };
 
@@ -62,16 +61,22 @@ export const education: TimelineItem[] = [
   { icon: "book", title: "Junior High School", meta: "Graduated With Honors" },
 ];
 
-export const techStack: { icon: IconKey; group: string; items: string[] }[] = [
-  {
-    icon: "frontend",
-    group: "Frontend",
-    items: ["HTML5", "CSS3", "JavaScript", "TypeScript", "React", "Next.js", "Tailwind CSS", "Inertia.js"],
-  },
-  { icon: "backend", group: "Backend", items: ["PHP / Laravel", "Node.js / Express", "Python / FastAPI", "Flask"] },
-  { icon: "database", group: "Database", items: ["PostgreSQL", "MySQL", "MongoDB", "Supabase"] },
-  { icon: "ai", group: "AI and data", items: ["Gemini API", "SBERT / NLP similarity", "Chart.js"] },
-  { icon: "tools", group: "Tools and deployment", items: ["Git", "GitHub", "Vite", "Vercel", "Render", "Railway", "Netlify"] },
+// Skill Levels card: animated bars (values from the original CV).
+export const skillLevels: { label: string; value: number; color: string }[] = [
+  { label: "HTML & CSS", value: 90, color: "#1e4fd8" },
+  { label: "JavaScript / React", value: 85, color: "#0ea5e9" },
+  { label: "Laravel / PHP", value: 80, color: "#e3a72f" },
+  { label: "SQL (MySQL, PostgreSQL)", value: 75, color: "#14b8a6" },
+  { label: "Node.js / Express", value: 70, color: "#8b5cf6" },
+  { label: "Next.js / TypeScript", value: 65, color: "#f43f5e" },
+];
+
+// Tech Stack card: other tools and platforms, grouped.
+export const techStack: { group: string; items: string[] }[] = [
+  { group: "Frontend", items: ["Tailwind CSS", "Inertia.js", "Vite", "Responsive design"] },
+  { group: "Backend & data", items: ["Python / FastAPI", "Flask", "MongoDB", "Supabase", "REST APIs"] },
+  { group: "AI & data", items: ["Gemini API", "SBERT / NLP similarity", "Chart.js"] },
+  { group: "Ship & collaborate", items: ["Git", "GitHub", "Vercel", "Render", "Railway", "Netlify"] },
 ];
 
 export const professionalSkills = [

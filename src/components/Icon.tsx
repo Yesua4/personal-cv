@@ -1,15 +1,10 @@
 import {
   BookOpen,
-  BrainCircuit,
-  Database,
   GraduationCap,
   HeartHandshake,
-  MonitorSmartphone,
   Rocket,
   School,
-  Server,
   Users,
-  Wrench,
   type LucideIcon,
 } from "lucide-react";
 import type { IconKey } from "@/data/cv";
@@ -21,11 +16,6 @@ const icons: Record<IconKey, LucideIcon> = {
   rocket: Rocket,
   users: Users,
   heart: HeartHandshake,
-  frontend: MonitorSmartphone,
-  backend: Server,
-  database: Database,
-  ai: BrainCircuit,
-  tools: Wrench,
 };
 
 /** Renders the Lucide icon for a CV data icon key. */

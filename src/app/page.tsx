@@ -1,4 +1,5 @@
-import { ArrowRight, Award, FolderGit2, Mail, MapPin, Medal, Phone, Rocket, Sparkles, Trophy } from "lucide-react";
+import { ArrowRight, Award, FolderGit2, Mail, MapPin, Medal, Phone, Rocket, Sparkles, TrendingUp, Trophy } from "lucide-react";
+import type { CSSProperties } from "react";
 import { FacebookIcon, GithubIcon } from "@/components/BrandIcons";
 import Icon from "@/components/Icon";
 import Loader from "@/components/Loader";
@@ -15,6 +16,7 @@ import {
   professionalSkills,
   profile,
   projectCountWord,
+  skillLevels,
   techStack,
 } from "@/data/cv";
 
@@ -99,22 +101,52 @@ export default function Home() {
           </section>
 
           <section id="skills" className="section">
-            <h2 className="reveal">Tech stack</h2>
-            <div className="stack">
-              {techStack.map((g, i) => (
-                <Reveal key={g.group} className="stack-group" delay={i * 0.1}>
-                  <h3 className="group-title">
-                    <span className="group-icon"><Icon name={g.icon} /></span>
-                    {g.group}
-                  </h3>
-                  <p className="chips">
-                    {g.items.map((t) => (
-                      <span key={t}>{t}</span>
-                    ))}
-                  </p>
-                </Reveal>
-              ))}
+            <h2 className="reveal">Skills</h2>
+            <div className="skills-card reveal">
+              <div className="skills-head">
+                <div>
+                  <h3>Skill levels</h3>
+                  <p>How confident I am with the tools I use most</p>
+                </div>
+                <span className="learning">
+                  <TrendingUp aria-hidden="true" /> Always learning
+                </span>
+              </div>
+              <ul className="skill-bars">
+                {skillLevels.map((sk, i) => (
+                  <li key={sk.label} style={{ "--lvl": sk.value, "--c": sk.color, "--i": i } as CSSProperties}>
+                    <span className="sb-label">{sk.label}</span>
+                    <span className="sb-num" aria-hidden="true" />
+                    <span className="sr-only">{sk.value}%</span>
+                    <span className="sb-track" aria-hidden="true">
+                      <i />
+                    </span>
+                  </li>
+                ))}
+              </ul>
             </div>
+
+            <div className="skills-card reveal" style={delayStyle(0.1)}>
+              <div className="skills-head">
+                <div>
+                  <h3>Tech stack</h3>
+                  <p>Other tools and platforms I work with</p>
+                </div>
+              </div>
+              <div className="tool-groups">
+                {techStack.map((g) => (
+                  <div key={g.group} className="tool-group">
+                    <p className="tool-label">{g.group}</p>
+                    <p className="chips">
+                      {g.items.map((t) => (
+                        <span key={t}>{t}</span>
+                      ))}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
             <h3 className="soft-title reveal">Professional skills</h3>
             <p className="chips reveal" style={delayStyle(0.1)}>
               {professionalSkills.map((s) => (
