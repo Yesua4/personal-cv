@@ -43,9 +43,11 @@ h3{font-size:1.2rem;margin-bottom:.4rem;color:var(--navy)}
 .timeline article{position:relative}
 .timeline article::before{content:"";position:absolute;left:-2.1rem;top:.45rem;width:14px;height:14px;border-radius:50%;background:var(--gold);border:3px solid var(--paper)}
 .meta{color:var(--muted);font-size:.92rem;margin-bottom:.3rem}
-.bars{display:grid;gap:1.1rem}.bar span{font-weight:600}
-.bar div{height:10px;background:var(--line);border-radius:6px;margin-top:.3rem;overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--gold));border-radius:6px;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.stack{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.2rem;margin-bottom:2rem}
+.stack-group{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:12px;padding:1.1rem 1.2rem .2rem}
+.stack-group .chips{margin:.6rem 0 1rem}
+.stack-group .chips span{background:var(--paper)}
+.soft-title{margin-top:.4rem}
 .chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0 1.6rem}
 .chips span,.tags span{background:var(--card);border:1px solid var(--line);padding:.15rem .7rem;border-radius:99px;font-size:.88rem}
 .note{color:var(--muted);margin:-1rem 0 1rem}

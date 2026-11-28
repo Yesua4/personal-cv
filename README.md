@@ -11,7 +11,7 @@ HTML5, CSS3, vanilla JavaScript, Google Fonts. Deployed on Vercel.
 
 ## Features
 - Sections: profile, about, education, skills, projects, GitHub, experience, achievements, contact
-- Animated skill bars, filterable project cards, typing hero card, scroll-aware navigation, loading screen
+- Grouped tech stack, filterable project cards, typing hero card, scroll-aware navigation, loading screen
 - Responsive for mobile, tablet, and desktop; reduced-motion support
 
 ## Structure

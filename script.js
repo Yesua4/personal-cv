@@ -13,14 +13,13 @@ const menuBtn = document.getElementById('menuBtn'), links = document.getElementB
 menuBtn.addEventListener('click', () => menuBtn.setAttribute('aria-expanded', links.classList.toggle('open')));
 links.addEventListener('click', e => { if (e.target.tagName === 'A') { links.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); } });
 
-// Reveal timeline items and animate skill bars when scrolled into view
+// Reveal timeline items and tech stack groups when scrolled into view
 const io = new IntersectionObserver(entries => entries.forEach(en => {
   if (!en.isIntersecting) return;
   en.target.classList.add('in');
-  en.target.querySelectorAll?.('i[data-level]').forEach(b => b.style.width = b.dataset.level + '%');
   io.unobserve(en.target);
 }), { threshold: .3 });
-document.querySelectorAll('.reveal, .bars').forEach(el => io.observe(el));
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
 // Highlight current section in nav
 const sections = [...document.querySelectorAll('main section[id]')];
