@@ -1,9 +1,11 @@
 import { ArrowRight, Award, FolderGit2, Mail, MapPin, Medal, Phone, Rocket, Sparkles, TrendingUp, Trophy } from "lucide-react";
 import type { CSSProperties } from "react";
 import { FacebookIcon, GithubIcon } from "@/components/BrandIcons";
+import DownloadPDF from "@/components/DownloadPDF";
 import Icon from "@/components/Icon";
 import Loader from "@/components/Loader";
 import Nav from "@/components/Nav";
+import PrintCV from "@/components/PrintCV";
 import Projects from "@/components/Projects";
 import Reveal, { delayStyle } from "@/components/Reveal";
 import ScrollEffects from "@/components/ScrollEffects";
@@ -25,6 +27,8 @@ const achievementIcons = [Trophy, Medal, Award, Rocket];
 export default function Home() {
   return (
     <>
+      {/* What "Download PDF" / Ctrl+P produces: a separate one-page résumé layout */}
+      <PrintCV />
       <Loader />
       <Nav />
       <ScrollEffects />
@@ -47,9 +51,7 @@ export default function Home() {
                 <a className="btn primary" href="#projects">
                   View my projects <ArrowRight className="i-right" />
                 </a>
-                <a className="btn ghost" href="#contact">
-                  <Mail /> Contact me
-                </a>
+                <DownloadPDF className="btn ghost" />
               </div>
             </div>
             <div className="hero-side">
@@ -221,6 +223,7 @@ export default function Home() {
               <a className="btn" href={profile.facebook} target="_blank" rel="noopener">
                 <FacebookIcon /> Facebook
               </a>
+              <DownloadPDF />
               {/* LinkedIn: add a button here once the profile exists */}
             </div>
           </section>
@@ -228,7 +231,7 @@ export default function Home() {
       </main>
 
       <footer>
-        © {new Date().getFullYear()} {profile.name} · Built with Next.js and TypeScript
+        © {new Date().getFullYear()} {profile.name}
       </footer>
     </>
   );

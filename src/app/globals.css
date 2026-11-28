@@ -253,3 +253,64 @@ h2.in::after{transform:scaleX(1)}
   .sb-track i{width:calc(var(--lvl)*1%)}
   h2::after{transform:none}
 }
+
+/* ---------- PRINT: "Download PDF" / Ctrl+P → résumé layout from components/PrintCV.tsx ----------
+ * Margin 0 makes Chrome/Edge drop their date/URL header and footer; spacing comes from padding. */
+button.btn{font-family:inherit;cursor:pointer}
+.print-cv{display:none}
+@page{size:A4;margin:0}
+@media print{
+  html,body{background:#fff!important;color:#222;font-size:7.95pt}
+  body>:not(.print-cv){display:none!important}
+  .print-cv{display:block;font-family:var(--font-body),Arial,sans-serif;line-height:1.36;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .print-cv *{animation:none!important;transition:none!important}
+  /* Navy band repeated down every page (fixed elements repeat per page in print) */
+  .pcv-rail{position:fixed;inset:0 auto 0 0;width:66mm;background:#0a1f44}
+  .pcv-grid{position:relative;display:grid;grid-template-columns:66mm 1fr}
+
+  /* Sidebar */
+  .pcv-side{color:#dbe4ff;padding:8mm 6.5mm 6mm 7.5mm;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+  .pcv-photo{display:block;width:29mm;height:29mm;margin:0 auto 4mm;border-radius:50%;object-fit:cover;object-position:50% 20%;border:1.1mm solid #e3a72f;background:#fff}
+  .pcv-name{margin:0;font-family:var(--font-display),sans-serif;font-size:19pt;font-weight:600;letter-spacing:.04em;line-height:1.08;text-transform:uppercase;color:#fff;word-spacing:0}
+  .pcv-name span{display:block}
+  .pcv-name span+span{font-weight:800;color:#e3a72f}
+  .pcv-role{margin:2mm 0 0;font-size:9pt;color:#c5d1ec}
+  .pcv-side-h{margin:4.6mm 0 2.2mm;padding-bottom:1.3mm;border-bottom:.3mm solid #2c4372;font-family:var(--font-display),sans-serif;font-size:8.8pt;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#fff;word-spacing:0}
+  .pcv-contact{list-style:none;margin:0;padding:0;display:grid;gap:1.6mm;font-size:8pt}
+  .pcv-contact li{display:grid;grid-template-columns:4mm 1fr;gap:2mm;align-items:start}
+  .pcv-contact svg{width:3.4mm;height:3.4mm;margin-top:.3mm;color:#e3a72f}
+  .pcv-contact span{overflow-wrap:anywhere}
+  .pcv-levels{list-style:none;margin:0;padding:0;display:grid;gap:1.9mm;font-size:7.9pt}
+  .pcv-lvl-row{display:flex;justify-content:space-between;gap:2mm;color:#e7ecfb}
+  .pcv-lvl-row span+span{color:#e3a72f;font-weight:600}
+  .pcv-lvl-track{display:block;height:1.4mm;margin-top:.8mm;border-radius:1mm;background:#203a6b;overflow:hidden}
+  .pcv-lvl-track i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#5b8cff,#e3a72f)}
+  .pcv-skills{display:grid;gap:2.2mm;font-size:8pt}
+  .pcv-skill-group{margin:0 0 .6mm;font-size:7.2pt;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#e3a72f}
+  .pcv-skill-items{margin:0;color:#dbe4ff;font-size:8pt}
+  .pcv-dot{color:#5f77a8}
+  .pcv-nowrap{white-space:nowrap}
+
+  /* Main column */
+  .pcv-main{padding:8mm 10mm 6mm 8.5mm;color:#26303f;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+  .pcv-h{margin:0 0 2.1mm;padding-bottom:1.1mm;border-bottom:.35mm solid #0a1f44;font-family:var(--font-display),sans-serif;font-size:10pt;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#0a1f44;word-spacing:0;break-after:avoid;position:static}
+  .pcv-h::after{display:none}
+  .pcv-main section+section{margin-top:2.8mm}
+  .pcv-summary{margin:0;text-align:justify}
+  .pcv-objective{margin-top:1.6mm}
+  .pcv-objective strong{color:#0a1f44}
+  .pcv-entry+.pcv-entry{margin-top:2mm}
+  .pcv-project+.pcv-project{margin-top:1.5mm}
+  .pcv-entry,.pcv-project{break-inside:avoid}
+  .pcv-date{margin:0;font-size:7.6pt;color:#1e4fd8}
+  .pcv-entry-title{margin:0;font-family:var(--font-display),sans-serif;font-size:9.2pt;font-weight:700;color:#0f1c33;letter-spacing:0;word-spacing:0}
+  .pcv-entry-org{margin:.3mm 0 0;font-size:8pt;color:#b7801a;font-weight:600}
+  .pcv-text{margin:.5mm 0 0}
+  .pcv-project-head{display:flex;align-items:baseline;justify-content:space-between;gap:3mm}
+  .pcv-project p{margin:.4mm 0 0}
+  .pcv-tech{font-family:var(--font-body),sans-serif;font-size:7.6pt;font-weight:400;color:#5b6a85}
+  .pcv-project-head .pcv-date{flex-shrink:0}
+  .pcv-bullets{margin:0;padding-left:4.2mm;list-style:disc}
+  .pcv-bullets li+li{margin-top:.5mm}
+  .pcv-bullets li::marker{color:#e3a72f}
+}
