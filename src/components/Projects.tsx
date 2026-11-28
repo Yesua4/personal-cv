@@ -23,20 +23,21 @@ export default function Projects() {
       <div className="cards">
         {projects
           .filter((p) => filter === "all" || p.category === filter)
-          .map((p) => (
-            <ProjectCard key={p.name} project={p} />
+          .map((p, i) => (
+            // Keying on the filter replays the staggered fade-in each time it changes.
+            <ProjectCard key={`${filter}-${p.name}`} project={p} delay={i * 0.07} />
           ))}
       </div>
     </>
   );
 }
 
-function ProjectCard({ project: p }: { project: Project }) {
+function ProjectCard({ project: p, delay }: { project: Project; delay: number }) {
   // If the screenshot is missing, fall back to the initials badge.
   const [imgOk, setImgOk] = useState(true);
 
   return (
-    <article className="card">
+    <article className="card" style={{ animationDelay: `${delay}s` }}>
       <div className="thumb">
         <b>{p.badge}</b>
         {imgOk && (

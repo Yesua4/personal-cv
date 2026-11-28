@@ -2,6 +2,7 @@ import Loader from "@/components/Loader";
 import Nav from "@/components/Nav";
 import Projects from "@/components/Projects";
 import Reveal from "@/components/Reveal";
+import ScrollEffects from "@/components/ScrollEffects";
 import TypingCode from "@/components/TypingCode";
 import {
   achievements,
@@ -19,6 +20,7 @@ export default function Home() {
     <>
       <Loader />
       <Nav />
+      <ScrollEffects />
 
       <main id="top">
         <section className="hero">
@@ -86,8 +88,8 @@ export default function Home() {
           <section id="skills" className="section">
             <h2>Tech stack</h2>
             <div className="stack">
-              {techStack.map((g) => (
-                <Reveal key={g.group} className="stack-group">
+              {techStack.map((g, i) => (
+                <Reveal key={g.group} className="stack-group" delay={i * 0.1}>
                   <h3>{g.group}</h3>
                   <p className="chips">
                     {g.items.map((t) => (

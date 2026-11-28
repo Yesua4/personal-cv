@@ -79,4 +79,81 @@ footer{text-align:center;padding:2.5rem 5vw;background:var(--navy);color:#c5d1ec
   nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--navy)}
   nav.open{display:flex}nav a{padding:.9rem 5vw}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+
+/* ---------- Animations and effects ---------- */
+
+/* Scroll progress bar and nav shadow */
+.progress{position:fixed;top:0;left:0;height:3px;width:100%;background:linear-gradient(90deg,var(--gold),#ffd47a);transform-origin:0 50%;transform:scaleX(0);z-index:20;pointer-events:none}
+.nav{transition:box-shadow .3s,padding .3s}
+.nav.scrolled{box-shadow:0 6px 20px rgba(4,12,30,.35);padding-top:.6rem;padding-bottom:.6rem}
+
+/* Hero: slow drifting glows behind the content */
+.hero{position:relative;overflow:hidden}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(70px);opacity:.35;pointer-events:none}
+.hero::before{width:420px;height:420px;background:var(--blue);top:-120px;right:-80px;animation:drift 16s ease-in-out infinite alternate}
+.hero::after{width:320px;height:320px;background:var(--gold);bottom:-140px;left:-60px;opacity:.18;animation:drift 20s ease-in-out infinite alternate-reverse}
+.hero-grid{position:relative;z-index:1}
+@keyframes drift{to{transform:translate(-60px,50px) scale(1.15)}}
+
+/* Hero: text and side panel slide in on load */
+.hero-text>*{opacity:0;animation:fadeUp .7s cubic-bezier(.2,.8,.2,1) forwards}
+.hero-text>:nth-child(1){animation-delay:.55s}
+.hero-text>:nth-child(2){animation-delay:.65s}
+.hero-text>:nth-child(3){animation-delay:.75s}
+.hero-text>:nth-child(4){animation-delay:.85s}
+.hero-text>:nth-child(5){animation-delay:.95s}
+.hero-text>:nth-child(6){animation-delay:1.05s}
+.hero-side{opacity:0;animation:fadeUp .8s .9s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+/* Hero: floating photo with a soft gold pulse */
+.photo{animation:float 6s ease-in-out infinite,glow 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(227,167,47,.45)}50%{box-shadow:0 0 0 12px rgba(227,167,47,0)}}
+
+/* Hero: blinking caret on the code card */
+.caret{display:inline-block;width:.55em;height:1.1em;margin-left:1px;background:var(--gold);vertical-align:text-bottom;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.editor{transition:transform .3s,box-shadow .3s}
+.editor:hover{transform:translate(-3px,-3px);box-shadow:11px 11px 0 var(--gold)}
+
+/* Buttons: light sweep on hover */
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-120%);transition:transform .6s}
+.btn:hover::after{transform:translateX(120%)}
+
+/* Section headings: underline grows when the section scrolls in */
+h2::after{transform-origin:left;transform:scaleX(0);transition:transform .7s cubic-bezier(.2,.8,.2,1) .15s}
+.section.seen h2::after{transform:scaleX(1)}
+
+/* Tech stack: cards lift, chips pop on hover */
+.stack-group{transition:opacity .6s,transform .6s,box-shadow .25s,border-color .25s}
+.stack-group.in:hover{transform:translateY(-5px);box-shadow:0 12px 24px rgba(10,31,68,.12)}
+.chips span{transition:transform .2s,border-color .2s,background .2s,color .2s}
+.chips span:hover{transform:translateY(-2px);border-color:var(--gold);background:var(--navy);color:#fff}
+
+/* Projects: cards fade in one after another when a filter changes */
+.card{animation:cardIn .5s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes cardIn{from{opacity:0;transform:translateY(16px) scale(.98)}}
+.filters button{transition:background .2s,color .2s,border-color .2s,transform .15s}
+.filters button:active{transform:scale(.95)}
+
+/* Timeline dots pulse once when revealed */
+.timeline article.in::before{animation:dot .6s .2s ease-out}
+@keyframes dot{50%{transform:scale(1.5)}}
+
+/* Achievements: gold check bullets */
+.ach{list-style:none;padding-left:0}
+.ach li{position:relative;padding-left:1.8rem}
+.ach li::before{content:"✓";position:absolute;left:0;top:.05rem;width:1.25rem;height:1.25rem;display:grid;place-items:center;border-radius:50%;background:var(--gold);color:var(--navy);font-size:.75rem;font-weight:700}
+
+/* Back-to-top button */
+.to-top{position:fixed;right:1.2rem;bottom:1.2rem;width:46px;height:46px;border-radius:50%;border:0;background:var(--gold);color:var(--navy);font-size:1.3rem;font-weight:700;cursor:pointer;box-shadow:0 8px 20px rgba(10,31,68,.3);opacity:0;transform:translateY(20px);pointer-events:none;transition:opacity .3s,transform .3s,background .2s;z-index:15}
+.to-top.show{opacity:1;transform:none;pointer-events:auto}
+.to-top:hover{background:#fff}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+  .reveal,.hero-text>*,.hero-side{opacity:1;transform:none}
+  h2::after{transform:none}
+}

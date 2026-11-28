@@ -28,7 +28,10 @@ export default function TypingCode({ text }: { text: string }) {
         <i />
         <i />
       </div>
-      <pre>{shown}</pre>
+      <pre>
+        {shown}
+        <span className="caret" aria-hidden="true" />
+      </pre>
     </div>
   );
 }
