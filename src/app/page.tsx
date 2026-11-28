@@ -1,3 +1,6 @@
+import { ArrowRight, Award, FolderGit2, Mail, MapPin, Medal, Phone, Rocket, Sparkles, Trophy } from "lucide-react";
+import { FacebookIcon, GithubIcon } from "@/components/BrandIcons";
+import Icon from "@/components/Icon";
 import Loader from "@/components/Loader";
 import Nav from "@/components/Nav";
 import Projects from "@/components/Projects";
@@ -15,6 +18,8 @@ import {
   techStack,
 } from "@/data/cv";
 
+const achievementIcons = [Trophy, Medal, Award, Rocket];
+
 export default function Home() {
   return (
     <>
@@ -26,7 +31,10 @@ export default function Home() {
         <section className="hero">
           <div className="wrap hero-grid">
             <div className="hero-text">
-              <p className="hello">Hi, I&apos;m</p>
+              <p className="hello">
+                <span className="status-dot" aria-hidden="true" />
+                Hi, I&apos;m
+              </p>
               <h1>{profile.name}</h1>
               <p className="title">{profile.title}</p>
               <p className="intro">{profile.intro.replace("{count}", projectCountWord)}</p>
@@ -35,10 +43,10 @@ export default function Home() {
               </p>
               <div className="cta">
                 <a className="btn primary" href="#projects">
-                  View my projects
+                  View my projects <ArrowRight className="i-right" />
                 </a>
-                <a className="btn" href="#contact">
-                  Contact me
+                <a className="btn ghost" href="#contact">
+                  <Mail /> Contact me
                 </a>
               </div>
             </div>
@@ -57,16 +65,20 @@ export default function Home() {
               <p className="reveal">{profile.about}</p>
               <ul className="facts reveal" style={delayStyle(0.12)}>
                 <li>
-                  <b>Location</b> {profile.location}
+                  <span className="fact-icon"><MapPin aria-hidden="true" /></span>
+                  <span><b>Location</b> {profile.location}</span>
                 </li>
                 <li>
-                  <b>Email</b> <a href={`mailto:${profile.email}`}>{profile.email}</a>
+                  <span className="fact-icon"><Mail aria-hidden="true" /></span>
+                  <span><b>Email</b> <a href={`mailto:${profile.email}`}>{profile.email}</a></span>
                 </li>
                 <li>
-                  <b>Phone</b> <a href={profile.phone.href}>{profile.phone.label}</a>
+                  <span className="fact-icon"><Phone aria-hidden="true" /></span>
+                  <span><b>Phone</b> <a href={profile.phone.href}>{profile.phone.label}</a></span>
                 </li>
                 <li>
-                  <b>Interests</b> {profile.interests}
+                  <span className="fact-icon"><Sparkles aria-hidden="true" /></span>
+                  <span><b>Interests</b> {profile.interests}</span>
                 </li>
               </ul>
             </div>
@@ -77,6 +89,7 @@ export default function Home() {
             <div className="timeline">
               {education.map((e, i) => (
                 <Reveal key={e.title} delay={i * 0.1}>
+                  <span className="t-icon"><Icon name={e.icon} size={16} /></span>
                   <h3>{e.title}</h3>
                   <p className="meta">{e.meta}</p>
                   {e.text && <p>{e.text}</p>}
@@ -90,7 +103,10 @@ export default function Home() {
             <div className="stack">
               {techStack.map((g, i) => (
                 <Reveal key={g.group} className="stack-group" delay={i * 0.1}>
-                  <h3>{g.group}</h3>
+                  <h3 className="group-title">
+                    <span className="group-icon"><Icon name={g.icon} /></span>
+                    {g.group}
+                  </h3>
                   <p className="chips">
                     {g.items.map((t) => (
                       <span key={t}>{t}</span>
@@ -118,7 +134,7 @@ export default function Home() {
             <p className="reveal">My code lives on GitHub, including the Student Budget Tracker repository.</p>
             <div className="cta reveal" style={delayStyle(0.12)}>
               <a className="btn primary" href={profile.github} target="_blank" rel="noopener">
-                github.com/Yesua4
+                <GithubIcon /> github.com/Yesua4
               </a>
               <a
                 className="btn"
@@ -126,7 +142,7 @@ export default function Home() {
                 target="_blank"
                 rel="noopener"
               >
-                Student Budget Tracker repo
+                <FolderGit2 /> Student Budget Tracker repo
               </a>
             </div>
           </section>
@@ -136,6 +152,7 @@ export default function Home() {
             <div className="timeline">
               {experience.map((e, i) => (
                 <Reveal key={e.title} delay={i * 0.1}>
+                  <span className="t-icon"><Icon name={e.icon} size={16} /></span>
                   <h3>{e.title}</h3>
                   <p className="meta">{e.meta}</p>
                   <p>{e.text}</p>
@@ -147,11 +164,15 @@ export default function Home() {
           <section id="achievements" className="section">
             <h2 className="reveal">Achievements</h2>
             <ul className="ach">
-              {achievements.map((a, i) => (
-                <li key={a} className="reveal" style={delayStyle(i * 0.1)}>
-                  {a}
-                </li>
-              ))}
+              {achievements.map((a, i) => {
+                const AchIcon = achievementIcons[i % achievementIcons.length];
+                return (
+                  <li key={a} className="reveal" style={delayStyle(i * 0.1)}>
+                    <span className="ach-icon"><AchIcon aria-hidden="true" /></span>
+                    <span>{a}</span>
+                  </li>
+                );
+              })}
             </ul>
           </section>
 
@@ -160,13 +181,13 @@ export default function Home() {
             <p className="reveal">I&apos;m open to internships and freelance projects. Reach out through any of these.</p>
             <div className="cta reveal" style={delayStyle(0.12)}>
               <a className="btn primary" href={`mailto:${profile.email}`}>
-                Email me
+                <Mail /> Email me
               </a>
               <a className="btn" href={profile.github} target="_blank" rel="noopener">
-                GitHub
+                <GithubIcon /> GitHub
               </a>
               <a className="btn" href={profile.facebook} target="_blank" rel="noopener">
-                Facebook
+                <FacebookIcon /> Facebook
               </a>
               {/* LinkedIn: add a button here once the profile exists */}
             </div>

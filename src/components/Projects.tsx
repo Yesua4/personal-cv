@@ -1,11 +1,20 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { ArrowUpRight, BriefcaseBusiness, GraduationCap, HeartHandshake, LayoutGrid, type LucideIcon } from "lucide-react";
+import { GithubIcon } from "@/components/BrandIcons";
 import { useEffect, useRef, useState } from "react";
 import CardStack from "@/components/CardStack";
 import { projectFilters, projects, type Project, type ProjectCategory } from "@/data/cv";
 
 type Filter = "all" | ProjectCategory;
+
+const filterIcons: Record<Filter, LucideIcon> = {
+  all: LayoutGrid,
+  client: BriefcaseBusiness,
+  school: GraduationCap,
+  church: HeartHandshake,
+};
 
 export default function Projects() {
   const [filter, setFilter] = useState<Filter>("all");
@@ -34,6 +43,7 @@ export default function Projects() {
         {projectFilters.map((f) => {
           const on = filter === f.key;
           const count = f.key === "all" ? projects.length : projects.filter((p) => p.category === f.key).length;
+          const TabIcon = filterIcons[f.key];
           return (
             <button key={f.key} role="tab" aria-selected={on} className={on ? "active" : undefined} onClick={() => setFilter(f.key)}>
               {on && (
@@ -43,6 +53,7 @@ export default function Projects() {
                   transition={{ type: "spring", stiffness: 400, damping: 32 }}
                 />
               )}
+              <TabIcon className="tab-icon" size={16} aria-hidden="true" />
               <span className="label">{f.label}</span>
               <span className="count">{count}</span>
             </button>
@@ -103,23 +114,15 @@ function ProjectCard({ project: p, active }: { project: Project; active: boolean
         </ul>
         <p className="pcard-links">
           <a href={p.live} target="_blank" rel="noopener" tabIndex={active ? 0 : -1} className="pcard-live">
-            Live demo <Arrow />
+            Live demo <ArrowUpRight className="arrow" size={16} aria-hidden="true" />
           </a>
           {p.repo && (
             <a href={p.repo} target="_blank" rel="noopener" tabIndex={active ? 0 : -1} className="pcard-repo">
-              GitHub <Arrow />
+              <GithubIcon size={15} /> GitHub
             </a>
           )}
         </p>
       </div>
     </article>
-  );
-}
-
-function Arrow() {
-  return (
-    <svg className="arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M7 17 17 7M8 7h9v9" />
-    </svg>
   );
 }

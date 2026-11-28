@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowUp } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 // Scroll progress bar, nav shadow, two-way scroll reveals, and a back-to-top button.
@@ -75,7 +76,7 @@ export default function ScrollEffects() {
         tabIndex={showTop ? 0 : -1}
         onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
       >
-        ↑
+        <ArrowUp size={20} strokeWidth={2.5} aria-hidden="true" />
       </button>
     </>
   );

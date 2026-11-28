@@ -38,29 +38,40 @@ export const navLinks = [
   { href: "#contact", label: "Contact" },
 ];
 
-export const education = [
+/** Icon names, mapped to Lucide icons in src/components/Icon.tsx. */
+export type IconKey =
+  | "graduation" | "school" | "book"
+  | "rocket" | "users" | "heart"
+  | "frontend" | "backend" | "database" | "ai" | "tools";
+
+type TimelineItem = { icon: IconKey; title: string; meta: string; text?: string };
+
+export const education: TimelineItem[] = [
   {
+    icon: "graduation",
     title: "Bachelor of Science in Information Technology",
     meta: "Davao del Norte State College · Fourth year (current)",
     text: "Second Honors in the 1st semester of 3rd year, then First Honors in the 2nd semester. Coursework includes Information Assurance and Security, where I built a Flask-based secure login system.",
   },
   {
+    icon: "school",
     title: "Senior High School, ICT Strand",
     meta: "Panabo City National High School · Graduated 2023",
     text: "Graduated With Honors.",
   },
-  { title: "Junior High School", meta: "Graduated With Honors" },
+  { icon: "book", title: "Junior High School", meta: "Graduated With Honors" },
 ];
 
-export const techStack = [
+export const techStack: { icon: IconKey; group: string; items: string[] }[] = [
   {
+    icon: "frontend",
     group: "Frontend",
     items: ["HTML5", "CSS3", "JavaScript", "TypeScript", "React", "Next.js", "Tailwind CSS", "Inertia.js"],
   },
-  { group: "Backend", items: ["PHP / Laravel", "Node.js / Express", "Python / FastAPI", "Flask"] },
-  { group: "Database", items: ["PostgreSQL", "MySQL", "MongoDB", "Supabase"] },
-  { group: "AI and data", items: ["Gemini API", "SBERT / NLP similarity", "Chart.js"] },
-  { group: "Tools and deployment", items: ["Git", "GitHub", "Vite", "Vercel", "Render", "Railway", "Netlify"] },
+  { icon: "backend", group: "Backend", items: ["PHP / Laravel", "Node.js / Express", "Python / FastAPI", "Flask"] },
+  { icon: "database", group: "Database", items: ["PostgreSQL", "MySQL", "MongoDB", "Supabase"] },
+  { icon: "ai", group: "AI and data", items: ["Gemini API", "SBERT / NLP similarity", "Chart.js"] },
+  { icon: "tools", group: "Tools and deployment", items: ["Git", "GitHub", "Vite", "Vercel", "Render", "Railway", "Netlify"] },
 ];
 
 export const professionalSkills = [
@@ -90,7 +101,7 @@ export const projectFilters: { key: "all" | ProjectCategory; label: string }[] =
   { key: "all", label: "All" },
   { key: "client", label: "Client work" },
   { key: "school", label: "Academic" },
-  { key: "church", label: "Church and community" },
+  { key: "church", label: "Church & community" },
 ];
 
 export const projects: Project[] = [
@@ -185,18 +196,21 @@ export const projects: Project[] = [
   },
 ];
 
-export const experience = [
+export const experience: TimelineItem[] = [
   {
+    icon: "rocket",
     title: "Co-founder, DuoVision",
     meta: "Web development studio · Freelance and client work",
     text: "Design, build, and deploy custom web systems for local clients, including BookEasy, Zion-Raah, and the HHFC Youth Camp system. I also manage the studio's hosting and deployments.",
   },
   {
+    icon: "users",
     title: "Team Lead, AcadVance",
     meta: "Student capstone team",
     text: "Lead system design, documentation, and development of ThesisGuard, our capstone project.",
   },
   {
+    icon: "heart",
     title: "Church and community tech projects",
     meta: "Volunteer development",
     text: "Built attendance, registration, and learning tools for church groups and youth events.",

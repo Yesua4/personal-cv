@@ -1,5 +1,6 @@
 "use client";
 
+import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { navLinks, profile } from "@/data/cv";
 
@@ -29,7 +30,8 @@ export default function Nav() {
         aria-expanded={open}
         onClick={() => setOpen((o) => !o)}
       >
-        Menu
+        {open ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
+        <span>{open ? "Close" : "Menu"}</span>
       </button>
       <nav className={open ? "open" : undefined}>
         {navLinks.map((l) => (
