@@ -7,20 +7,28 @@ A responsive, animated personal CV website for Joshua M. Molid, a full-stack dev
 **GitHub:** https://github.com/Yesua4/personal-cv
 
 ## Technologies
-HTML5, CSS3, vanilla JavaScript, Google Fonts. Deployed on Vercel.
+Next.js (App Router), React, TypeScript, CSS, Google Fonts via `next/font`. Deployed on Vercel.
 
 ## Features
-- Sections: profile, about, education, skills, projects, GitHub, experience, achievements, contact
+- Sections: profile, about, education, tech stack, projects, GitHub, experience, achievements, contact
 - Grouped tech stack, filterable project cards, typing hero card, scroll-aware navigation, loading screen
 - Responsive for mobile, tablet, and desktop; reduced-motion support
 
 ## Structure
 ```
-index.html   page content
-style.css    design tokens, layout, animations
-script.js    interactions (typing, menu, scroll effects, filters)
-assets/      profile photo and project screenshots (assets/projects/)
+src/data/cv.ts        all CV content (profile, tech stack, projects, experience...)
+src/app/page.tsx      page layout and sections
+src/app/layout.tsx    fonts and page metadata
+src/app/globals.css   design tokens, layout, animations
+src/components/       interactive parts (nav, loader, typing card, reveal, project filters)
+public/assets/        profile photo and project screenshots (public/assets/projects/)
 ```
 
+To update the CV, edit `src/data/cv.ts`. Project counts in the intro and achievements update automatically.
+
 ## Run locally
-Open `index.html` in a browser, or run `npx serve`.
+```
+npm install
+npm run dev
+```
+Then open http://localhost:3000.
