@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { delayStyle } from "@/components/Reveal";
 import { projectFilters, projects, type Project, type ProjectCategory } from "@/data/cv";
 
 export default function Projects() {
@@ -8,7 +9,7 @@ export default function Projects() {
 
   return (
     <>
-      <div className="filters">
+      <div className="filters reveal">
         {projectFilters.map((f) => (
           <button
             key={f.key}
@@ -24,8 +25,9 @@ export default function Projects() {
         {projects
           .filter((p) => filter === "all" || p.category === filter)
           .map((p, i) => (
-            // Keying on the filter replays the staggered fade-in each time it changes.
-            <ProjectCard key={`${filter}-${p.name}`} project={p} delay={i * 0.07} />
+            // Keying on the filter remounts the cards so they reveal again on each change.
+            // Stagger by column so lower rows don't wait for the ones above.
+            <ProjectCard key={`${filter}-${p.name}`} project={p} delay={(i % 3) * 0.08} />
           ))}
       </div>
     </>
@@ -37,7 +39,7 @@ function ProjectCard({ project: p, delay }: { project: Project; delay: number })
   const [imgOk, setImgOk] = useState(true);
 
   return (
-    <article className="card" style={{ animationDelay: `${delay}s` }}>
+    <article className="card reveal" style={delayStyle(delay)}>
       <div className="thumb">
         <b>{p.badge}</b>
         {imgOk && (
