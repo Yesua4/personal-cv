@@ -49,26 +49,79 @@ h3{font-size:1.2rem;margin-bottom:.4rem;color:var(--navy)}
 .stack-group .chips span{background:var(--paper)}
 .soft-title{margin-top:.4rem}
 .chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0 1.6rem}
-.chips span,.tags span{background:var(--card);border:1px solid var(--line);padding:.15rem .7rem;border-radius:99px;font-size:.88rem}
+.chips span{background:var(--card);border:1px solid var(--line);padding:.15rem .7rem;border-radius:99px;font-size:.88rem}
 .note{color:var(--muted);margin:-1rem 0 1rem}
-.filters{display:flex;gap:.6rem;margin-bottom:1.4rem;flex-wrap:wrap}
-.filters button{font:inherit;font-weight:600;padding:.4rem 1rem;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;transition:background .2s}
-.filters button:hover{border-color:var(--blue)}
-.filters .active{background:var(--navy);color:#fff;border-color:var(--navy)}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1.4rem}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s,border-color .25s}
-.card:hover{translate:0 -6px;box-shadow:0 14px 28px rgba(10,31,68,.15);border-color:var(--gold)}
-.card.hide{display:none}
-.thumb{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,var(--navy),var(--blue));display:grid;place-items:center;overflow:hidden}
-.thumb b{font:800 2.6rem var(--font-display);color:var(--gold)}
-.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .5s}
-.card:hover .thumb img{transform:scale(1.05)}
-.body{padding:1.1rem 1.2rem 1.3rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
-.body p{font-size:.97rem}.body .meta{margin:0}
-.tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:auto}
-.links{display:flex;gap:1rem;font-weight:600}
-.links .live{color:#fff;background:var(--blue);padding:.3rem .9rem;border-radius:6px;text-decoration:none;transition:background .15s}
-.links .live:hover{background:var(--gold);color:var(--navy)}
+/* Projects: filter tabs with a sliding pill (pill animates via framer-motion layoutId) */
+.filters{display:inline-flex;flex-wrap:wrap;gap:.25rem;padding:.35rem;margin-bottom:1.8rem;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 6px 18px rgba(10,31,68,.06)}
+.filters button{position:relative;display:flex;align-items:center;gap:.5rem;font:inherit;font-weight:600;font-size:.95rem;padding:.5rem 1rem;border:0;border-radius:12px;background:none;color:var(--muted);cursor:pointer;transition:color .2s,transform .15s}
+.filters button:hover{color:var(--navy)}
+.filters button:active{transform:scale(.96)}
+.filters button.active{color:#fff}
+.filters .pill{position:absolute;inset:0;border-radius:12px;background:linear-gradient(135deg,var(--navy),var(--blue));box-shadow:0 4px 18px rgba(30,79,216,.35)}
+.filters .label,.filters .count{position:relative}
+.filters .count{font-size:.75rem;padding:0 .45rem;border-radius:99px;background:rgba(15,28,51,.07)}
+.filters .active .count{background:rgba(255,255,255,.2)}
+
+/* Projects: fanned 3D card stack */
+.fan-stage{position:relative;width:100%;outline:none}
+.fan-stage:focus-visible{outline:3px solid var(--gold);outline-offset:6px;border-radius:12px}
+.fan-glow{position:absolute;left:12%;right:12%;bottom:-10px;height:50%;border-radius:50%;background:radial-gradient(closest-side,rgba(30,79,216,.25),transparent);filter:blur(24px);pointer-events:none}
+.fan-track{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;perspective:1100px}
+.fan-card{position:absolute;bottom:0;border-radius:18px;overflow:hidden;border:3px solid rgba(255,255,255,.75);box-shadow:0 18px 40px rgba(10,31,68,.28);cursor:pointer;user-select:none;-webkit-user-select:none;will-change:transform;transform-style:preserve-3d;transition:translate .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s,border-color .45s}
+.fan-card.is-active{cursor:grab}
+.fan-card.is-active:active{cursor:grabbing}
+.fan-card-depth{width:100%;height:100%;transform-style:preserve-3d}
+
+/* Project card: screenshot cover, navy shade, details at the bottom */
+.pcard{position:relative;width:100%;height:100%;background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;overflow:hidden}
+.pcard-media{position:absolute;inset:0;display:grid;place-items:center}
+.pcard-badge{font:800 4rem var(--font-display);color:var(--gold);margin-bottom:30%}
+.pcard-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;pointer-events:none;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.pcard-shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(7,21,49,.98) 0%,rgba(7,21,49,.93) 45%,rgba(7,21,49,.55) 62%,rgba(7,21,49,.1) 80%,transparent);pointer-events:none}
+.pcard-dim{position:absolute;inset:0;z-index:2;background:#071531;opacity:.45;pointer-events:none;transition:opacity .5s}
+.fan-card.is-active .pcard-dim{opacity:0}
+.pcard-body{position:absolute;left:0;right:0;bottom:0;z-index:1;display:flex;flex-direction:column;gap:.35rem;padding:1.1rem 1.3rem 1.2rem}
+.pcard-tags-top{display:flex;flex-wrap:wrap;gap:.4rem}
+.pcard-type,.pcard-cat{font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;padding:.1rem .55rem;border-radius:99px}
+.pcard-type{background:var(--gold);color:var(--navy);font-weight:700}
+.pcard-cat{border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.3);color:#dbe4ff;backdrop-filter:blur(6px)}
+.pcard h3{color:#fff;font-size:1.3rem;margin:.15rem 0 0}
+.pcard-desc{font-size:.9rem;line-height:1.5;color:rgba(255,255,255,.8);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pcard-stack{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.2rem}
+.pcard-stack li{font-size:.72rem;padding:.1rem .45rem;border-radius:6px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07);color:rgba(255,255,255,.85);transition:background .2s,color .2s,border-color .2s,translate .2s}
+.pcard-links{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.5rem;opacity:0;translate:0 8px;transition:opacity .35s,translate .35s}
+.fan-card.is-active .pcard-links{opacity:1;translate:0 0}
+.pcard-links a{display:inline-flex;align-items:center;gap:.35rem;padding:.4rem .9rem;border-radius:8px;font-weight:700;font-size:.88rem;text-decoration:none;transition:background .2s,color .2s,box-shadow .2s}
+.pcard-live{background:var(--gold);color:var(--navy)}
+.pcard-repo{color:#fff;border:1px solid rgba(255,255,255,.35)}
+.pcard-links .arrow{transition:translate .2s}
+
+/* Project card hover (front card): lift, gold glow, screenshot zoom, chips and arrow nudge */
+.fan-card.is-active:hover{translate:0 -8px;border-color:var(--gold);box-shadow:0 30px 60px rgba(10,31,68,.35),0 0 50px rgba(227,167,47,.3)}
+.fan-card.is-active:hover .pcard-media img{transform:scale(1.07)}
+.fan-card.is-active:hover .pcard-stack li{border-color:rgba(227,167,47,.45)}
+.pcard-stack li:hover{background:var(--gold);color:var(--navy);translate:0 -2px}
+.pcard-live:hover{background:#fff;box-shadow:0 6px 16px rgba(227,167,47,.4)}
+.pcard-repo:hover{background:rgba(255,255,255,.14)}
+.pcard-links a:hover .arrow{translate:2px -2px}
+/* Side cards brighten on hover to show they are clickable */
+.fan-card:not(.is-active):hover{border-color:rgba(227,167,47,.8)}
+.fan-card:not(.is-active):hover .pcard-dim{opacity:.2}
+
+/* Stack navigation */
+.fan-dots{display:flex;justify-content:center;gap:.45rem;margin-top:1.3rem}
+.fan-dots button{position:relative;width:9px;height:9px;padding:0;border:0;border-radius:99px;background:rgba(15,28,51,.22);cursor:pointer;transition:width .3s,background .3s}
+.fan-dots button::after{content:"";position:absolute;inset:-9px}
+.fan-dots button:hover{background:rgba(15,28,51,.45)}
+.fan-dots button.on{width:26px;background:var(--gold)}
+.fan-hint{text-align:center;color:var(--muted);font-size:.82rem;margin-top:.6rem}
+@media (max-width:560px){
+  .pcard-desc{-webkit-line-clamp:3;font-size:.86rem}
+  .pcard h3{font-size:1.15rem}
+  .pcard-body{padding:.9rem 1rem 1rem}
+  .filters{gap:.15rem}
+  .filters button{padding:.45rem .7rem;font-size:.88rem}
+}
 .ach{padding-left:1.2rem;display:grid;gap:.6rem}
 footer{text-align:center;padding:2.5rem 5vw;background:var(--navy);color:#c5d1ec;border-top:6px solid var(--gold)}
 /* Scroll reveal: rises from below when scrolling down, drops from above when scrolling up.
@@ -135,9 +188,6 @@ h2.in::after{transform:scaleX(1)}
 .chips span{transition:transform .2s,border-color .2s,background .2s,color .2s}
 .chips span:hover{transform:translateY(-2px);border-color:var(--gold);background:var(--navy);color:#fff}
 
-/* Projects: filter buttons */
-.filters button{transition:background .2s,color .2s,border-color .2s,transform .15s}
-.filters button:active{transform:scale(.95)}
 
 /* Timeline dots pulse once when revealed */
 .timeline article.in::before{animation:dot .6s .2s ease-out}
